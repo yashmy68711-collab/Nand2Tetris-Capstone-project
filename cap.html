@@ -228,9 +228,9 @@
           <div class="flex items-center gap-3 rounded-2xl border border-sand-200 bg-sand-50/90 px-4 py-2">
             <div class="text-xs leading-snug">
               <div class="font-semibold text-ink-900 flex items-center gap-1.5">
-                <span id="headerStudentName">Tanishq Kumar</span>
+                <span id="headerStudentName">Yash tripathi</span>
                 <span class="text-sand-300">•</span>
-                <span class="text-ink-500">Roll <span id="headerRollDisplay" class="font-mono font-bold text-terra-600">2501630018</span></span>
+                <span class="text-ink-500">Roll <span id="headerRollDisplay" class="font-mono font-bold text-terra-600">2501630011</span></span>
               </div>
               <div class="text-[11px] text-ink-500 mt-0.5">
                 Personal K = <span id="headerKDisplay" class="font-mono font-bold text-ink-900">18</span>
@@ -416,12 +416,12 @@
             <div class="flex flex-wrap items-end gap-2.5">
               <div>
                 <label for="studentNameOverviewInput" class="block text-[11px] font-semibold text-ink-700 mb-1">Student Name</label>
-                <input id="studentNameOverviewInput" type="text" value="Tanishq Kumar" oninput="syncStudentName(this.value)"
+                <input id="studentNameOverviewInput" type="text" value="" oninput="syncStudentName(this.value)"
                   class="w-44 sm:w-48 rounded-xl border border-sand-300 bg-sand-50/60 px-3 py-2 text-xs font-semibold text-ink-900 focus:border-terra-500 focus:bg-white focus:outline-none" />
               </div>
               <div>
                 <label for="rollNumberInput" class="block text-[11px] font-semibold text-ink-700 mb-1">Roll Number</label>
-                <input id="rollNumberInput" type="text" value="2501630018" oninput="updateRollFromInput(this.value)"
+                <input id="rollNumberInput" type="text" value="2501630011" oninput="updateRollFromInput(this.value)"
                   class="w-36 sm:w-40 rounded-xl border border-terra-500/60 bg-terra-50/40 px-3 py-2 font-mono text-xs font-bold text-terra-700 focus:border-terra-600 focus:bg-white focus:outline-none" />
               </div>
               <button onclick="resetDefaultStudent()" class="rounded-xl border border-sand-300 bg-white hover:bg-sand-100 px-3 py-2 text-xs font-semibold text-ink-700 transition cursor-pointer">
@@ -435,8 +435,8 @@
             <div class="rounded-2xl border border-terra-500/25 bg-terra-50/50 p-4">
               <div class="text-xs font-semibold text-terra-700">Personal Number K</div>
               <div class="mt-1 flex items-baseline gap-2">
-                <span id="kValueOut" class="font-mono text-3xl font-extrabold text-terra-600">18</span>
-                <span id="kDerivationOut" class="font-mono text-xs text-ink-500">(2501630018)</span>
+                <span id="kValueOut" class="font-mono text-3xl font-extrabold text-terra-600">11</span>
+                <span id="kDerivationOut" class="font-mono text-xs text-ink-500">(2501630011)</span>
               </div>
               <div class="mt-1 text-[11px] text-ink-500">Last two digits of roll number</div>
             </div>
@@ -986,7 +986,7 @@
                 <div class="text-xs font-bold text-ink-900">Personalize Your Report</div>
                 <div>
                   <label for="studentNameInput" class="block text-[11px] font-semibold text-ink-700 mb-1">Student Full Name</label>
-                  <input id="studentNameInput" type="text" value="Tanishq Kumar" oninput="syncStudentName(this.value)"
+                  <input id="studentNameInput" type="text" value="Yash tripathi" oninput="syncStudentName(this.value)"
                     class="w-full rounded-xl border border-sand-300 bg-white px-3 py-2 text-xs font-semibold text-ink-900 focus:border-terra-500 focus:outline-none" />
                 </div>
                 <div>
@@ -1020,7 +1020,7 @@
         <span class="font-bold text-ink-900">Hack Computer Studio</span> • Nand to Tetris I (<span class="font-mono text-ink-700">ETCCNT301</span>) • K.R. Mangalam University
       </div>
       <div>
-        <span id="footerStudent" class="font-medium text-ink-700">Tanishq Kumar</span> • Roll <span id="footerRoll" class="font-mono text-ink-700">2501630018</span> • K = <span id="footerK" class="font-mono font-bold text-terra-600">18</span>
+        <span id="footerStudent" class="font-medium text-ink-700">Yash tripathi</span> • Roll <span id="footerRoll" class="font-mono text-ink-700">2501630011</span> • K = <span id="footerK" class="font-mono font-bold text-terra-600">18</span>
       </div>
     </div>
   </footer>
@@ -1031,9 +1031,9 @@
   <script>
     const state = {
       activeTab: 'overview',
-      studentName: 'Tanishq Kumar',
-      rollNumber: '2501630018',
-      k: 18,
+      studentName: 'Yash tripathi',
+      rollNumber: '2501630011',
+      k: 11,
       vivaRowOffset: 0,
       vivaHeightOverride: null,
       vivaExtraWords: 0,
@@ -1091,7 +1091,7 @@
       const endAddr = screenBase + 32 * endRow + (wordsPerRow - 1);
 
       return {
-        rollClean: digitsOnly || '2501630018',
+        rollClean: digitsOnly || '2501630011',
         lastTwo,
         k,
         mod3,
@@ -1133,7 +1133,7 @@
 
     function syncStudentName(val) {
       state.studentName = val;
-      const display = val.trim() || 'Tanishq Kumar';
+      const display = val.trim() || 'Yash tripathi';
       document.getElementById('headerStudentName').textContent = display;
       document.getElementById('footerStudent').textContent = display;
       const ov = document.getElementById('studentNameOverviewInput');
@@ -1154,11 +1154,11 @@
     }
 
     function resetDefaultStudent() {
-      syncStudentName('Tanishq Kumar');
+      syncStudentName('yash tripathi');
       const rollEl = document.getElementById('rollNumberInput');
-      if (rollEl) rollEl.value = '2501630018';
-      updateRollFromInput('2501630018');
-      showToast('Restored Tanishq Kumar • Roll 2501630018 (K = 18).');
+      if (rollEl) rollEl.value = '2501630011';
+      updateRollFromInput('2501630011');
+      showToast('Restored Yash tripathi • Roll 2501630011 (K = 11).');
     }
 
     function focusRollInput() {
@@ -2339,7 +2339,7 @@ if __name__ == "__main__":
     function refreshReportDraft() {
       const p = computeKParams(state.rollNumber);
       const m3 = getMod3Info(p.mod3);
-      const name = (state.studentName || 'Tanishq Kumar').trim();
+      const name = (state.studentName || 'Yash Tripathi').trim();
       const mistakeNote = (document.getElementById('mistakeNoteInput')?.value || '').trim();
       const passedTests = Object.entries(state.verifiedTests)
         .filter(([, ok]) => ok)
